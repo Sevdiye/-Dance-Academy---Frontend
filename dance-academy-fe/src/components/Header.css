@@ -1,0 +1,46 @@
+.main-header {
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #3c0d0d; /* Dark maroon */
+  padding: 1rem 2rem;
+  border-bottom: 3px solid #a52a2a;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Align Dance Academy title to the left */
+.nav-center h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+/* Position title on the left */
+.nav-center {
+  flex-grow: 1;
+  text-align: left;
+}
+
+/* Position nav links on the right */
+.nav-left {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-left a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-left a:hover {
+  color: #ffc0cb; /* Soft pink */
+}
