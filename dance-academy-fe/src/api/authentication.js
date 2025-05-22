@@ -6,7 +6,7 @@ const AuthenticationService = {
     login: (email, password) => axios.post(`${config.baseUrl}/authentication/login`, { email, password })
         .then(response => response.data.accessToken)
         .then(accessToken => TokenService.setAccessToken(accessToken)),
-    register: (name, email, address, password) => axios.post(`${config.baseUrl}/authentication/signup`, { firstName, lastName, email, password })
+    register: (firstName, lastName, email, password) => axios.post(`${config.baseUrl}/authentication/signup`, { firstName, lastName, email, password })
         .then(response => response.data.accessToken)
         .then(accessToken => TokenService.setAccessToken(accessToken))
 }
