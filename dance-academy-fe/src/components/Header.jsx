@@ -3,47 +3,95 @@ import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import { AuthContext } from "../context/AuthContext";
 
+import TokenService from "../api/token";
+import { fetchUnreadCount } from "../api/notifications";
+import { connectWebSocket, disconnectWebSocket } from "../api/websocket";
+
 const Header = () => {
   const { claims, signOut } = useContext(AuthContext);
+
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (!claims) return;
+
+    const userId = TokenService.getClaims()?.userId;
+
+    const fetchUnreadNotifications = async () => {
+      const count = await fetchUnreadCount(userId);
+      setUnreadCount(count);
+    };
+
+    fetchUnreadNotifications();
+    const socket = connectWebSocket(
+      userId,
+      () => {
+        loadUnreadCount()
+      },
+      () => {
+        loadUnreadCount()
+      }
+    );
+
+    return () => {
+      disconnectWebSocket(socket);
+    };
+  }, [claims]);
+
+  const loadUnreadCount = async () => {
+      try {
+        const count = await fetchUnreadCount(userId);
+        setUnreadCount(count);
+      } catch (error) {
+        console.error("Error loading unread count:", error);
+      }
+    };
+
   return (
     <header className="main-header">
+      <div className="nav-container">
+        <div className="nav-center">
+          <h1>Dance Academy</h1>
+        </div>
 
-      <nav className="nav-left">
+        <nav className="nav-left">
+          <NavLink to="/">Home</NavLink>
 
-        <NavLink to="/">Home</NavLink>
+          {claims ? (
+            <>
+              {claims.roles.includes("ADMIN") && (
+                <>
+                  <NavLink to="/users">Users</NavLink>
+                  <NavLink to="/categories">Category</NavLink>
+                  <NavLink to="/addClasses">Classes</NavLink>
+                </>
+              )}
 
-        {claims ? (
-          <div>
-            {claims.roles.includes("ADMIN") ? (
-              <div>
-                <NavLink to="/users" style={{ marginRight: "12px" }}>Users</NavLink>
-                <NavLink to="/categories">Category</NavLink>
-              </div>
+              {claims.roles.includes("STUDENT") && (
+                <>
+                  <NavLink to="/classes">Classes</NavLink>
+                  <NavLink to="/my-bookings">My Bookings</NavLink>
+                  <NavLink to="/notifications">
+                    Notifications
+                    <span>({unreadCount})</span>
+                  </NavLink>
+                </>
+              )}
 
-            ) : (null)
-            }
-            {claims.roles.includes("STUDENT") ? (
-              <NavLink to="/classes" style={{ marginRight: "12px" }}>Classes</NavLink>
-            ) :
-              claims.roles.includes("ADMIN") ? (
-                <NavLink to="/addClasses" style={{ marginRight: "12px" }}>Classes</NavLink>
-              ) : (null)
-            }
-            <NavLink to="/account" style={{ marginRight: "12px" }}>Account</NavLink> {/* add bookings */}
-            <NavLink to="/login">
-              <button onClick={signOut}>
-                Log Out
-              </button>
-            </NavLink>
-          </div>
-        ) : (
-          <div>
-            <NavLink to="/login" style={{ marginRight: "12px" }}>Login</NavLink>
+              <NavLink to="/account">Account</NavLink>
 
-            <NavLink to="/signup">Sign up</NavLink>
-          </div>
-        )}
-      </nav>
+              <NavLink to="/login">
+                <button onClick={signOut}>Log Out</button>
+              </NavLink>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">Login</NavLink>
+              <NavLink to="/signup">Sign up</NavLink>
+            </>
+          )}
+        </nav>
+      </div>
     </header>
   );
 };

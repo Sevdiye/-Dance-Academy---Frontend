@@ -1,5 +1,6 @@
 import config from "../../config.json";
 import TokenService from "./token";
+import axios from 'axios';
 
 export const UserService = {
   getUserById: async (id) => {
@@ -19,5 +20,13 @@ export const UserService = {
     return response.json();
   }
 };
-
+export const fetchUsers = async () => {
+  try {
+    const response = await axios.get(`${config.baseUrl}/users`);
+    return response.data;
+  } catch (error) {
+    console.error("Failed to fetch users", error);
+    return [];
+  }
+};
  

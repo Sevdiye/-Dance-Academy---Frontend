@@ -4,10 +4,17 @@
   gap: 1rem;
   max-width: 400px;
   margin: auto;
-  background-color: #f9f9f9;
+  background-color: #2e003e; /* deep purple background */
   padding: 2rem;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+.login-title {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: #8e44ad; /* bold purple */
+  font-weight: bold;
+  text-shadow: 1px 1px 2px white;
 }
 
 .input-group {
@@ -18,17 +25,24 @@
 .input-group label {
   font-weight: 600;
   margin-bottom: 0.3rem;
+  color: white; /* White label text */
 }
 
 .input-group input {
   padding: 0.6rem;
-  border: 1px solid #ccc;
+  border: 1px solid #8e44ad; /* purple border */
   border-radius: 5px;
+  background-color: #1c1c1c; /* dark input background */
+  color: white; /* white input text */
+}
+
+.input-group input::placeholder {
+  color: #aaa;
 }
 
 .submit-button {
   padding: 0.8rem;
-  background-color: #2e86de;
+  background-color: #8e44ad; /* main purple button */
   color: white;
   border: none;
   border-radius: 5px;
@@ -38,13 +52,16 @@
 }
 
 .submit-button:hover {
-  background-color: #2163b1;
+  background-color: #732d91; /* darker purple on hover */
 }
 
 .login-error {
-  color: #c0392b;
+  color: #ff6b6b;
   font-weight: bold;
   text-align: center;
+  background-color: #2f0b30;
+  padding: 0.5rem;
+  border-radius: 5px;
 }
 
 .login-page {
@@ -57,5 +74,5 @@
 .login-title {
   font-size: 2rem;
   margin-bottom: 2rem;
-  color: #2e2e2e;
+  color: white; /* white title */
 }
