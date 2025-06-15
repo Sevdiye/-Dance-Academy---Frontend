@@ -1,10 +1,6 @@
 .main-header {
   width: 100vw;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   background-color: #3c0d0d; /* Dark maroon */
-  padding: 1rem 2rem;
   border-bottom: 3px solid #a52a2a;
   color: white;
   position: sticky;
@@ -13,7 +9,15 @@
   box-sizing: border-box;
 }
 
-/* Align Dance Academy title to the left */
+/* Container that aligns everything in one row */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+/* Title styles */
 .nav-center h1 {
   margin: 0;
   font-size: 1.8rem;
@@ -21,16 +25,11 @@
   color: #fff;
 }
 
-/* Position title on the left */
-.nav-center {
-  flex-grow: 1;
-  text-align: left;
-}
-
-/* Position nav links on the right */
+/* Navigation links */
 .nav-left {
   display: flex;
   gap: 1.5rem;
+  align-items: center;
 }
 
 .nav-left a {
@@ -43,4 +42,18 @@
 
 .nav-left a:hover {
   color: #ffc0cb; /* Soft pink */
+}
+
+/* Log Out button styling */
+.nav-left button {
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nav-left button:hover {
+  background-color: #a52a2a;
 }

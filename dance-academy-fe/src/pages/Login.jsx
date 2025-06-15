@@ -5,7 +5,7 @@ import '../components/forms/LoginForm.css';
 function Login() {
   return (
     <div className="login-page">
-      <h2 className="login-title">Log In to Your Account</h2>
+      <h1 className="login-title" style={{ color: '#800080' }}>Login to Your Account</h1>
       <LoginForm />
     </div>
   );

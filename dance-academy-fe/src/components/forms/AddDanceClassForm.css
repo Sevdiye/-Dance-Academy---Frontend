@@ -1,0 +1,76 @@
+.add-dance-class-form-container {
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #2e003e;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(80, 0, 128, 0.1);
+  color: #fff;
+}
+
+.add-dance-class-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.add-dance-class-form h2 {
+  margin-bottom: 0.5rem;
+  color: #d291bc;
+  text-align: center;
+}
+
+.add-dance-class-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #fff;
+}
+
+.add-dance-class-form input,
+.add-dance-class-form select {
+  margin-top: 0.3rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #8e44ad;
+  background: #fff;
+  color: #2e003e;
+  font-size: 1rem;
+}
+
+.add-dance-class-form button {
+  margin-top: 1rem;
+  padding: 0.7rem 0;
+  background: #8e44ad;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-dance-class-form button:disabled {
+  background: #a882c9;
+  cursor: not-allowed;
+}
+
+.success-message {
+  background: #00ff99;
+  color: #2e003e;
+  padding: 0.6rem;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.error-message {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 0.6rem;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: bold;
+}
