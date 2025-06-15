@@ -34,13 +34,13 @@ export const fetchNotifications = async (filter, page, pageSize) => {
     }
   } catch (error) {
     console.error("Error fetching notifications:", error);
-    throw error; // Let the caller handle the error
+    throw error; 
   }
 };
 
 export const markNotificationAsRead = async (notificationId) => {
   try {
-    const token = TokenService.getAccessToken(); // Retrieve the raw JWT
+    const token = TokenService.getAccessToken(); 
     if (!token) {
       throw new Error("Token is missing");
     }
@@ -68,7 +68,7 @@ export const markNotificationAsRead = async (notificationId) => {
   }
 };
 
-// Fetch the count of unread notifications for a user
+
 export const fetchUnreadCount = async (userId) => {
   try {
     const token = TokenService.getAccessToken();

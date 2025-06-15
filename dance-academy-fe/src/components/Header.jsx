@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useId, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import { AuthContext } from "../context/AuthContext";
@@ -11,12 +11,10 @@ const Header = () => {
   const { claims, signOut } = useContext(AuthContext);
 
   const [unreadCount, setUnreadCount] = useState(0);
+  const userId = TokenService.getClaims()?.userId;
 
   useEffect(() => {
     if (!claims) return;
-
-    const userId = TokenService.getClaims()?.userId;
-
     const fetchUnreadNotifications = async () => {
       const count = await fetchUnreadCount(userId);
       setUnreadCount(count);
