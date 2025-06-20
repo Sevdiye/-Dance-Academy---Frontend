@@ -9,8 +9,10 @@ import DanceClasses from "./pages/DanceClasses";
 import MyBookings from "./pages/MyBookings";
 import RegisterPage from "./pages/Register";
 import AccessDenied from "./pages/AccessDenied";
-import AddDanceClass from "./pages/AddDanceClass";
+import ManageDanceClasses from "./pages/ManageDanceClasses";
 import Notifications from "./pages/Notifications";
+import Stats from "./pages/Stats";
+
 
 import "./App.css";
 import { AuthProvider, AuthContext } from "./context/AuthContext";
@@ -137,8 +139,10 @@ function App() {
             <Route path="/classes" element={<DanceClasses />} />
             <Route path="/my-bookings" element={<MyBookings/>}/>
             <Route path="/accessDenied" element={<AccessDenied/>}/>
-            <Route path="/addClasses" element={<AddDanceClass/>}/>
+            <Route path="/manageClasses" element={<ManageDanceClasses/>}/>
             <Route path="/notifications" element={<Notifications/>}/>
+            <Route path="/stats" element={<Stats />} /> 
+            
           </Routes>
         </main>
       </Router>

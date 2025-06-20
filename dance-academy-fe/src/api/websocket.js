@@ -13,11 +13,11 @@ export const connectWebSocket = (userId, onNotification, onUnreadCountChange) =>
     const socketURL = `${config.baseUrl}/ws`; // SockJS endpoint
 
     const client = new Client({
-        webSocketFactory: () => new SockJS(socketURL), // Use SockJS for the connection
+        webSocketFactory: () => new SockJS(socketURL), //  connection
         connectHeaders: {
             Authorization: `Bearer ${TokenService.getAccessToken()}`, // Token for authentication
         },
-        debug: (str) => console.log('STOMP debug:', str), // Optional for debugging
+        debug: (str) => console.log('STOMP debug:', str), 
         reconnectDelay: 5000, // Auto-reconnect delay
         heartbeatIncoming: 4000,  
         heartbeatOutgoing: 4000,
@@ -36,7 +36,7 @@ export const connectWebSocket = (userId, onNotification, onUnreadCountChange) =>
         client.subscribe(`/topic/unread-count/${userId}`, (message) => {
             const newUnreadCount = JSON.parse(message.body);
             console.log("Unread count updated:", newUnreadCount);
-            onUnreadCountChange(newUnreadCount); // Update unread count
+            onUnreadCountChange(newUnreadCount); 
         });
     };
 
@@ -47,7 +47,7 @@ export const connectWebSocket = (userId, onNotification, onUnreadCountChange) =>
 
     client.activate(); // Connects the WebSocket
 
-    return client; // Return client for further interactions
+    return client; 
 };
 
 

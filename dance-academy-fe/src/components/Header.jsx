@@ -61,7 +61,8 @@ const Header = () => {
                 <>
                   <NavLink to="/users">Users</NavLink>
                   <NavLink to="/categories">Category</NavLink>
-                  <NavLink to="/addClasses">Classes</NavLink>
+                  <NavLink to="/manageClasses">Classes</NavLink>
+                  <NavLink to="/stats">Statistics</NavLink>
                 </>
               )}
 
